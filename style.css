@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Geist";
-  src: url("https://assets.codepen.io/605876/GeistVF.ttf") format("truetype");
+  font-family: 'Geist';
+  src: url('https://assets.codepen.io/605876/GeistVF.ttf') format('truetype');
 }
 
 * {
@@ -43,16 +43,13 @@ li {
 
 ul::after {
   border-radius: 1rem;
-  content: "";
+  content: '';
   position: absolute;
   background: hsl(0 0% 10%);
   pointer-events: none;
   z-index: -2;
-  inset:
-    calc(var(--top) * 1px)
-    calc(100% - (var(--right) * 1px))
-    calc(100% - (var(--bottom) * 1px))
-    calc(var(--left) * 1px);
+  inset: calc(var(--top) * 1px) calc(100% - (var(--right) * 1px))
+    calc(100% - (var(--bottom) * 1px)) calc(var(--left) * 1px);
   transition: inset 0.2s;
 }
 
@@ -61,23 +58,27 @@ ul[data-enhanced]:hover {
 }
 ul[data-enhanced]::after {
   opacity: var(--active, 0);
-  transition: opacity 0.2s, inset 0.2s 0.2s;
+  transition:
+    opacity 0.2s,
+    inset 0.2s 0.2s;
 }
 ul[data-enhanced]:hover::after {
-  transition: opacity 0.2s 0.2s, inset 0.2s;
+  transition:
+    opacity 0.2s 0.2s,
+    inset 0.2s;
 }
 
-@supports(anchor-name: --anchor) {  
-  li:hover article { anchor-name: --active; }
-  :root:has(li:hover) { --anchor: --active; }
+@supports (anchor-name: --anchor) {
+  li:hover article {
+    anchor-name: --active;
+  }
+  :root:has(li:hover) {
+    --anchor: --active;
+  }
 
   ul::after {
-  	position-anchor: var(--anchor);
-    inset:
-      anchor(top)
-      anchor(right)
-      anchor(bottom)
-      anchor(left);
+    position-anchor: var(--anchor);
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
   }
 
   ul:has(li:hover) {
@@ -85,12 +86,16 @@ ul[data-enhanced]:hover::after {
   }
   ul::after {
     opacity: var(--active, 0);
-    transition: opacity 0.2s, inset 0.2s 0.2s;
+    transition:
+      opacity 0.2s,
+      inset 0.2s 0.2s;
   }
   ul:hover::after {
-    transition: opacity 0.2s 0.2s, inset 0.2s;
+    transition:
+      opacity 0.2s 0.2s,
+      inset 0.2s;
   }
-  
+
   article::after {
     content: unset;
     display: none;
@@ -98,7 +103,7 @@ ul[data-enhanced]:hover::after {
 }
 
 ul:not([data-enhanced]) article::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -117,12 +122,13 @@ article {
 }
 
 article::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background:
     linear-gradient(var(--bg) 0 2px, transparent 2px 38px) -20px -20px / 40px 40px,
-    linear-gradient(90deg, var(--bg) 0 2px, transparent 2px 38px) -20px -20px / 40px 40px;
+    linear-gradient(90deg, var(--bg) 0 2px, transparent 2px 38px) -20px -20px /
+      40px 40px;
   mask: linear-gradient(-35deg, var(--bg) 0%, transparent 45%);
   z-index: -1;
   opacity: var(--li-active, 0);
@@ -157,7 +163,15 @@ article svg path {
   transition: stroke 0.2s;
 }
 
-li:nth-of-type(1) { --hue: 30; }
-li:nth-of-type(2) { --hue: 280; }
-li:nth-of-type(3) { --hue: 210; }
-li:nth-of-type(4) { --hue: 120; }
+li:nth-of-type(1) {
+  --hue: 30;
+}
+li:nth-of-type(2) {
+  --hue: 280;
+}
+li:nth-of-type(3) {
+  --hue: 210;
+}
+li:nth-of-type(4) {
+  --hue: 120;
+}
