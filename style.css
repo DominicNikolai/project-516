@@ -56,12 +56,14 @@ ul::after {
 ul[data-enhanced]:hover {
   --active: 1;
 }
+
 ul[data-enhanced]::after {
   opacity: var(--active, 0);
   transition:
     opacity 0.2s,
     inset 0.2s 0.2s;
 }
+
 ul[data-enhanced]:hover::after {
   transition:
     opacity 0.2s 0.2s,
